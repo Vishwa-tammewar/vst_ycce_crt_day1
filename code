@@ -1,0 +1,106 @@
+import java.util.*;
+class rec{
+// Que 4 factorial by recusrion
+    int fact(int n){
+         if(n==0|| n==1){
+             return 1;
+         }
+         return n*fact(n-1);
+     }
+// Que5 multplication by recursion
+     int mul(int x,int y){
+         if(x==1){
+             return y;
+         }
+         else if(y==1){
+             return x;
+         }
+         else if(x==0 ||y==0){
+             return 0;
+         }
+         return x+mul(x,y-1);
+     }
+// Que 6 power of two numbers by recursion
+     int power(int x,int y){
+         if(x==1 || y==1){
+             return x;
+         }
+         else if(x==0){
+             return 0;
+         }
+         else if(y==0){
+             return 1;
+         }
+         return x*power(x,y-1);
+     }
+// Que 7 Sum of the number ex.4= 4+3+2+1
+     int sum(int n){
+         if(n==0){
+             return 0;
+         }
+         else if (n==1){
+             return 1;
+         }
+         return n+sum(n-1);
+     }
+}
+class Main {
+ 
+    public static void main(String[] args) {
+        //Que1 reverse the number without while loop
+        int n=123;
+        int result=(n%10)*100+((n/10)%10)*10+(n/100);
+        System.out.println(result);
+        
+        //Que2 replace the number with key 
+        int arr[]=new int[200];
+        Scanner sc=new Scanner (System.in);
+        System.out.println("Enter the size of array");
+        int n=sc.nextInt();
+        System.out.println("Enter the element of the array");
+        for(int i=0;i<n;i++){
+            arr[i]=sc.nextInt();
+        }
+        System.out.println("Enterthekey");
+        int key=sc.nextInt();
+        System.out.println("Enterthe location");
+        int loc=sc.nextInt();
+        for(int j=n-1;j>=loc;j--){
+            arr[j+1]=arr[j];
+        }
+         arr[loc]=key;
+        for(int i=0;i<n;i++){
+            System.out.print(arr[i]+" ");
+        }
+        
+        //Que3 Find min and max in an array
+        int arr[]=new int [50];
+        
+        Scanner sc=new Scanner (System.in);
+        System.out.println("enter the size of array");
+        int n=sc.nextInt();
+        for(int i=0;i<n;i++){
+            arr[i]=sc.nextInt();
+        }
+        int max=0;
+        int min=arr[0];
+        for(int j=0;j<n;j++){
+            if(arr[j]>max){
+                max=arr[j];
+            }
+            else if(arr[j]<min){
+                min=arr[j];
+            }
+        }
+      System.out.println("Maximum and minimum of the array " + max +" "+ min);
+      fact n=new fact();
+      int result=n.fact(5);
+      rec n=new rec();
+      int result =n.mul(2,3);
+      int result1 =n.sum(5);
+      int result2=n.power(2,3);
+      System.out.println("Multiplication by recursion = "+result);
+      System.out.println("Sum of two number by recursion = "+result1);
+      System.out.print("Power of two number by recursion = "+result2);
+    }
+}
